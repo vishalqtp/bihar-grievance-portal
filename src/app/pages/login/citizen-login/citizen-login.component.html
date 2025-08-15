@@ -1,0 +1,31 @@
+<div class="login-card-form">
+  <h2>Citizen Login</h2>
+
+  <form [formGroup]="loginForm" (ngSubmit)="otpSent ? verifyOtp() : sendOtp()">
+
+    <!-- Mobile number -->
+    <div class="form-group">
+      <label for="mobile">Mobile Number</label>
+      <input type="text" id="mobile" formControlName="mobile" placeholder="Enter 10-digit mobile number" [readonly]="otpSent"/>
+      <div class="error" *ngIf="loginForm.get('mobile')?.invalid && loginForm.get('mobile')?.touched">
+        Please enter a valid 10-digit mobile number.
+      </div>
+    </div>
+
+    <!-- OTP -->
+    <div class="form-group" *ngIf="otpSent">
+      <label for="otp">OTP</label>
+      <input type="text" id="otp" formControlName="otp" placeholder="Enter OTP"/>
+    </div>
+
+    <!-- Messages -->
+    <div class="message" [class.success]="success" [class.error]="!success" *ngIf="message">{{ message }}</div>
+
+    <!-- Buttons -->
+    <div class="form-actions">
+      <button type="submit" class="primary-btn" *ngIf="!otpSent">Send OTP</button>
+      <button type="submit" class="primary-btn" *ngIf="otpSent">Verify OTP</button>
+    </div>
+
+  </form>
+</div>

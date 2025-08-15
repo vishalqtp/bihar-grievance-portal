@@ -1,0 +1,447 @@
+.dashboard-container {
+  max-width: 1000px;
+  margin: 25px auto;
+  padding: 25px;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: #f9f9f9;
+
+  .dashboard-header {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 25px;
+    padding-bottom: 15px;
+    border-bottom: 3px solid #003366; // Dark govt-blue
+
+    h2 {
+      font-size: 28px;
+      color: #003366;
+      font-weight: 700;
+      margin: 0;
+    }
+  }
+
+  .dashboard-nav {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 25px;
+
+    button {
+      flex: 1;
+      padding: 12px;
+      border-radius: 6px;
+      border: 1px solid #003366;
+      background: #e6f0ff; // light government blue
+      color: #003366;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 15px;
+      transition: all 0.3s;
+
+      &:hover {
+        background: #cce0ff;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+      }
+
+      &.active {
+        background: #003366;
+        color: white;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+      }
+
+      i {
+        font-size: 16px;
+      }
+    }
+  }
+
+  .dashboard-content {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 25px;
+    box-shadow: 0 6px 12px rgba(0,0,0,0.08);
+
+    .tab-section {
+      margin-bottom: 30px;
+
+      h3 {
+        font-size: 22px;
+        color: #003366;
+        margin-bottom: 20px;
+        border-bottom: 2px solid #cce0ff;
+        padding-bottom: 5px;
+      }
+
+      .form-group {
+        display: flex;
+        flex-direction: column;
+        margin-bottom: 18px;
+
+        label {
+          font-weight: 600;
+          margin-bottom: 6px;
+          color: #003366;
+        }
+
+        input, select, textarea {
+          padding: 10px 12px;
+          border-radius: 6px;
+          border: 1px solid #b0b0b0;
+          font-size: 14px;
+          outline: none;
+          transition: border 0.3s, box-shadow 0.3s;
+
+          &:focus {
+            border-color: #003366;
+            box-shadow: 0 0 5px rgba(0,51,102,0.3);
+          }
+        }
+
+        textarea {
+          min-height: 90px;
+        }
+      }
+
+      .btn-primary {
+        padding: 12px 20px;
+        background-color: #003366;
+        color: #fff;
+        font-weight: 600;
+        font-size: 15px;
+        border-radius: 8px;
+        border: none;
+        cursor: pointer;
+        transition: background 0.3s, transform 0.2s;
+
+        &:hover {
+          background-color: #0055a5;
+          transform: translateY(-1px);
+        }
+
+        &:disabled {
+          background-color: #a0a0a0;
+          cursor: not-allowed;
+        }
+      }
+
+      .message {
+        margin: 12px 0;
+        font-weight: 600;
+
+        &.success { color: green; }
+        &.error { color: red; }
+      }
+
+      table.complaints-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 14px;
+
+        th, td {
+          padding: 10px 12px;
+          border: 1px solid #d0d0d0;
+        }
+
+        th {
+          background: #e6f0ff; // govt portal header color
+          font-weight: 600;
+          color: #003366;
+        }
+
+        td.pending { color: orange; font-weight: 600; }
+        td.resolved { color: green; font-weight: 600; }
+      }
+
+      .no-complaints {
+        font-style: italic;
+        color: #555;
+      }
+    }
+  }
+}
+
+.profile-form {
+  .form-section {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+
+    .form-group {
+      flex: 1 1 200px; // min width 200px, grow if space
+      display: flex;
+      flex-direction: column;
+
+      label {
+        font-weight: 600;
+        margin-bottom: 5px;
+      }
+
+      input, select {
+        padding: 8px 10px;
+        border-radius: 5px;
+        border: 1px solid #ccc;
+        font-size: 14px;
+        outline: none;
+
+        &:focus {
+          border-color: #00529B;
+          box-shadow: 0 0 5px rgba(0,82,155,0.3);
+        }
+      }
+    }
+  }
+
+  .form-section.full-width {
+    .form-group {
+      flex: 1 1 100%;
+    }
+  }
+
+  .form-submit-container {
+    text-align: right;
+    margin-top: 15px;
+
+    .btn-primary {
+      padding: 10px 18px;
+      font-size: 15px;
+      border-radius: 6px;
+      background-color: #00529B;
+      color: white;
+      border: none;
+      cursor: pointer;
+
+      &:hover {
+        background-color: #003f7d;
+      }
+    }
+  }
+}
+
+/* Row for type & category */
+.form-row {
+  display: flex;
+  gap: 1rem; /* space between fields */
+  flex-wrap: wrap; /* wraps on smaller screens */
+}
+
+.form-row .form-group {
+  flex: 1; /* equal width */
+  min-width: 200px; /* don't shrink too much */
+}
+
+/* Submit button container stays fixed at bottom */
+.form-submit-container {
+  margin-top: 1rem;
+  text-align: right;
+}
+
+/* Optional: make textareas and selects full width */
+.form-group select,
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+
+/* Alert container */
+.alert-container {
+  margin-bottom: 1rem;
+}
+
+/* Common alert styles */
+.alert {
+  position: relative;
+  padding: 12px 20px;
+  border-radius: 6px;
+  margin-bottom: 10px;
+  font-weight: 500;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Success alert */
+.alert-success {
+  background-color: #d4edda;
+  color: #155724;
+  border: 1px solid #c3e6cb;
+}
+
+/* Error alert */
+.alert-error {
+  background-color: #f8d7da;
+  color: #721c24;
+  border: 1px solid #f5c6cb;
+}
+
+/* Close button */
+.alert .close {
+  cursor: pointer;
+  font-weight: bold;
+  padding-left: 10px;
+  font-size: 1.2rem;
+  line-height: 1;
+}
+
+
+.toast-container {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.toast {
+  min-width: 250px;
+  padding: 12px 18px;
+  border-radius: 8px;
+  color: #fff;
+  font-weight: 500;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  animation: slideIn 0.5s ease, fadeOut 0.5s ease 2.5s forwards;
+}
+
+.toast-success {
+  background: #4CAF50;
+}
+
+.toast-error {
+  background: #F44336;
+}
+
+.toast .close {
+  margin-left: 15px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+
+
+@keyframes slideIn {
+  from { transform: translateX(100%); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes fadeOut {
+  to { opacity: 0; transform: translateX(100%); }
+}
+
+
+
+// .file-upload-dnd {
+//   width: 100%; /* align with other form fields */
+//   max-width: 100%;
+
+//   .drop-zone {
+//     position: relative;
+//     border: 2px dashed #007bff;
+//     border-radius: 8px;
+//     padding: 15px;
+//     text-align: center;
+//     cursor: pointer;
+//     transition: background-color 0.3s, border-color 0.3s;
+//     color: #555;
+//     font-size: 14px;
+//     display: flex;
+//     justify-content: space-between;
+//     align-items: center;
+
+//     &.drag-over {
+//       background-color: #e9f5ff;
+//       border-color: #0056b3;
+//     }
+//   }
+
+//   .selected-file {
+//     display: flex;
+//     justify-content: space-between;
+//     align-items: center;
+//     width: 100%;
+//     font-size: 14px;
+//     color: #333;
+
+//     .remove-file {
+//       background: transparent;
+//       border: none;
+//       color: #ff4d4f;
+//       font-size: 18px;
+//       cursor: pointer;
+//       margin-left: 10px;
+//       line-height: 1;
+//     }
+//   }
+
+//   input[type="file"] {
+//     position: absolute;
+//     width: 100%;
+//     height: 100%;
+//     opacity: 0;
+//     top: 0;
+//     left: 0;
+//     cursor: pointer;
+//   }
+// }
+
+
+.file-upload-dnd {
+  .drop-zone {
+    position: relative;
+    border: 2px dashed #007bff;
+    border-radius: 10px;
+    padding: 20px;
+    text-align: center;
+    cursor: pointer;
+    background: #f9faff;
+    overflow: hidden;
+
+    &.drag-over {
+      background: #e6f0ff;
+      border-color: #0056b3;
+    }
+
+    input[type="file"] {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      cursor: pointer;
+      z-index: 1; /* behind selected-file and remove button */
+    }
+
+    .selected-file {
+      position: relative;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #fff;
+      padding: 5px 10px;
+      border-radius: 6px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+      z-index: 2; /* above file input */
+
+      .remove-file {
+        background: transparent;
+        border: none;
+        font-size: 16px;
+        color: #ff4d4f;
+        cursor: pointer;
+        z-index: 3; /* highest, always clickable */
+      }
+    }
+  }
+}

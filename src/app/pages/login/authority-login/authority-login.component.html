@@ -1,0 +1,11 @@
+<p>authority-login works!</p>
+<form [formGroup]="loginForm" (ngSubmit)="login()">
+  <label>Username</label>
+  <input type="text" formControlName="username" placeholder="Enter username">
+  <label>Password</label>
+  <input type="password" formControlName="password" placeholder="Enter password">
+  <div class="message" *ngIf="message" [ngClass]="{'success': success, 'error': !success}">
+    {{ message }}
+  </div>
+  <button type="submit">Login</button>
+</form>
