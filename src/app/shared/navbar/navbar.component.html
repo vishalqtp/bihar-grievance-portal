@@ -1,8 +1,31 @@
 <!-- <nav class="navbar">
-  <img src="assets/bihar-logo.png" alt="Logo" class="nav-logo">
+  <img src="https://www.clipartmax.com/png/middle/229-2291704_government-of-bihar-government-of-bihar-logo.png" alt="Bihar Government Logo" class="logo">
+  
+  <ul class="nav-links">
+    <li><a routerLink="/">Home</a></li>
+    <li><a routerLink="/about">About</a></li>
+  </ul>
 
-  <div class="nav-links">
-    <button routerLink="/" class="nav-btn" *ngIf="!isLoggedIn">Home</button>
-    <button class="nav-btn logout-btn" *ngIf="isLoggedIn" (click)="logout()">Logout</button>
-  </div>
+  <ul class="nav-actions">
+    <li><a routerLink="/login">Login</a></li>
+    <li><a routerLink="/logout">Logout</a></li>
+  </ul>
 </nav> -->
+
+
+
+<nav class="navbar">
+
+      <img src="https://www.clipartmax.com/png/middle/229-2291704_government-of-bihar-government-of-bihar-logo.png" alt="Bihar Government Logo" class="logo">
+
+  <!-- Left title -->
+  <div class="navbar-title">
+    बिहार Grievance Portal
+  </div>
+
+  <!-- Right links (conditionally shown) -->
+  <ul class="nav-actions" *ngIf="isCitizenDashboard">
+    <li><a routerLink="/citizen-dashboard">Home</a></li>
+    <li><a (click)="logout()">Logout</a></li>
+  </ul>
+</nav>

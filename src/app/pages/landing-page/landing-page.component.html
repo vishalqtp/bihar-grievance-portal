@@ -1,11 +1,10 @@
 <div class="landing-container">
-
  <header class="header">
-  <img src="assets/bihar-logo.png" alt="Bihar Govt Logo" class="logo">
   <h1>बिहार सरकार - शिकायत निवारण पोर्टल</h1>
 </header>
 
-  <main class="login-options">
+<div class="login-options-wrapper">
+  <div class="login-options">
     <div class="login-card citizen" (click)="openLoginModal('citizen')">
       <h2>Citizen Login</h2>
       <p>Login with mobile number and OTP</p>
@@ -15,7 +14,8 @@
       <h2>Authority Login</h2>
       <p>Login for government officials</p>
     </div>
-  </main>
+  </div>
+</div>
 
   <!-- Modal -->
   <div class="modal-overlay" *ngIf="showModal">

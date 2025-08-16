@@ -58,48 +58,6 @@ export class LandingPageComponent {
     });
   }
 
-  // verifyOtp() {
-  //   this.authService.verifyOtp(this.mobile, this.otp).subscribe({
-  //     next: (res) => {
-  //       this.otpMessage = res.message || 'Login successful!';
-  //       this.otpSuccess = true;
-  //       if (res.citizen) { // adjust depending on backend response
-  //       localStorage.setItem('citizen', JSON.stringify(res.citizen));
-  //     }
-  //       setTimeout(() => this.closeLoginModal(), 1000);
-  //     },
-  //     error: (err) => {
-  //       this.otpMessage = err.error?.message || 'Invalid OTP.';
-  //       this.otpSuccess = false;
-  //     }
-  //   });
-  // }
-
-// verifyOtp() {
-//   this.authService.verifyOtp(this.mobile, this.otp).subscribe({
-//     next: (res) => {
-//       this.otpMessage = res.message || 'Login successful!';
-//       this.otpSuccess = true;
-
-//       // Save the user object in localStorage
-//       if (res.user) {
-// localStorage.setItem('citizen', JSON.stringify(res.user));
-// // this.authService.setLoggedIn(); // update login state
-//         // Navigate only after saving
-//         this.router.navigate(['/citizen-dashboard']);
-//       }
-
-//       setTimeout(() => this.closeLoginModal(), 1000);
-//     },
-//     error: (err) => {
-//       this.otpMessage = err.error?.message || 'Invalid OTP.';
-//       this.otpSuccess = false;
-//     }
-//   });
-// }
-
-
-
 
   loginAuthority() {
     if (this.username && this.password) {

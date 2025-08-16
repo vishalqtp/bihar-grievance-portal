@@ -1,60 +1,133 @@
+// .navbar {
+//   width: 100%;
+//   padding: 10px 20px;
+//   display: flex;
+//   align-items: center;
+//   background: #0d3c61;
+//   color: #fff;
+//   position: fixed;
+//   top: 0;
+//   left: 0;
+//   z-index: 1000;
+//   box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+
+//   .logo {
+//     width: 50px;   // smaller, proportional
+//     height: auto;
+//     flex-shrink: 0; // prevents shrinking
+//     margin-right: 15px;
+//   }
+
+//   .nav-links {
+//     display: flex;
+//     gap: 15px;
+//     list-style: none;
+//   }
+
+//   .nav-actions {
+//     display: flex;
+//     gap: 15px;
+//     list-style: none;
+//     margin-left: auto; // pushes it to the right without overflowing
+//   }
+
+//   li a {
+//     color: #fff;
+//     text-decoration: none;
+//     font-weight: 500;
+//     padding: 5px 10px;
+//     white-space: nowrap;
+//     transition: color 0.2s;
+//   }
+
+//   li a:hover {
+//     color: #ffd700;
+//   }
+// }
+
+// /* Responsive */
+// @media (max-width: 768px) {
+//   .navbar {
+//     flex-direction: column;
+//     align-items: flex-start;
+//     padding: 10px 15px;
+
+//     .nav-links,
+//     .nav-actions {
+//       width: 100%;
+//       justify-content: flex-start;
+//       gap: 10px;
+//       margin-top: 8px;
+//     }
+//   }
+// }
+
+
+
+
 .navbar {
+  width: 100%;
+  padding: 10px 20px;
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  padding: 12px 25px;
-  background-color: #00529B; // govt-style blue
+  background: #0d3c61;
   color: #fff;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
 
-  .nav-logo {
-    width: 50px;
-    margin-right: 10px;
-  }
-
-  .gov-title {
-    font-weight: 700;
+  .navbar-title {
     font-size: 18px;
+    font-weight: 600;
+    color: #fff;
   }
 
-  .navbar-right {
+  .nav-actions {
     display: flex;
     gap: 15px;
+    list-style: none;
+margin-left: 62rem;  }
 
-    .nav-btn {
-      background-color: #fff;
-      color: #00529B;
-      border: none;
-      padding: 8px 15px;
-      border-radius: 6px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.2s;
-
-      &:hover {
-        background-color: #d4e4f7;
-      }
-    }
-
-    .logout-btn {
-      background-color: #ff4d4f;
-      color: #fff;
-
-      &:hover {
-        background-color: #e60000;
-      }
-    }
+  li a {
+    color: #fff;
+    text-decoration: none;
+    font-weight: 500;
+    padding: 5px 10px;
+    white-space: nowrap;
+    transition: color 0.2s;
+    cursor: pointer;
   }
 
-  @media (max-width: 480px) {
+  li a:hover {
+    color: #ffd700;
+  }
+}
+
+  .logo {
+    width: 50px;       /* Make width and height equal */
+    height: 50px;
+    border-radius: 50%; /* Makes it circular */
+    flex-shrink: 0;
+    margin-right: 10px;
+    margin-left: -12px;
+    object-fit: cover;  /* Ensures image fits nicely inside the circle */
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .navbar {
     flex-direction: column;
     align-items: flex-start;
-    gap: 10px;
+    padding: 10px 15px;
 
-    .navbar-right {
+    .nav-actions {
       width: 100%;
-      display: flex;
       justify-content: flex-start;
       gap: 10px;
+      margin-top: 8px;
     }
   }
 }
+
